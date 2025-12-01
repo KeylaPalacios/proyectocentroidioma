@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card text-center">
+    <div class="card-header">
+        Confirmación de Borrado
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">¿Estás seguro de que deseas eliminar al estudiante?</h5>
+        <p class="card-text"><strong>{{ est.nombre }} {{ est.apellido }}</strong></p>
+        <p>Esta acción no se puede deshacer.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, estoy seguro, borrar</button>
+            <a href="/ver_estudiantes/" class="btn btn-secondary">Cancelar y volver</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

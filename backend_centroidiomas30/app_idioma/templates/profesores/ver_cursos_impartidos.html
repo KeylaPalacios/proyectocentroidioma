@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Cursos impartidos por {{ profesor.nombre }} {{ profesor.apellido }}</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Curso</th>
+                <th>Idioma</th>
+                <th>Estudiante</th>
+                <th>Estado</th>
+                <th>Nota Final</th>
+                <th>Fecha de Finalización</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for inscripcion in inscripciones %}
+            <tr>
+                <td>{{ inscripcion.id_curso.nombre_curso }}</td>
+                <td>{{ inscripcion.id_curso.id_idioma.nombre_idioma }}</td>
+                <td>{{ inscripcion.id_estudiante.nombre }} {{ inscripcion.id_estudiante.apellido }}</td>
+                <td>{{ inscripcion.estado_inscripcion }}</td>
+                <td>{{ inscripcion.nota_final_curso|default:"-" }}</td>
+                <td>{{ inscripcion.fecha_finalizacion|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Este profesor no está impartiendo ningún curso actualmente.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{% url 'ver_profesores' %}" class="btn btn-secondary">Volver a la lista de profesores</a>
+{% endblock %}

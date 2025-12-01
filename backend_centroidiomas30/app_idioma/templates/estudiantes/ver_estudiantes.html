@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Lista de Estudiantes</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Nombre Completo</th>
+                <th>Email</th>
+                <th>Idioma Nativo</th>
+                <th>Fecha de Inscripción</th>
+                <th>Nivel de Conocimiento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for est in estudiantes %}
+            <tr>
+                <td>{{ est.nombre }} {{ est.apellido }}</td>
+                <td>{{ est.email }}</td>
+                <td>{{ est.idioma_nativo }}</td>
+                <td>{{ est.fecha_inscripcion }}</td>
+                <td>{{ est.nivel_conocimiento_idioma }}</td>
+                <td>
+                    <a href="{% url 'actualizar_estudiante' est.id_estudiante %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'borrar_estudiante' est.id_estudiante %}" class="btn btn-danger btn-sm">Borrar</a>
+                    <a href="{% url 'ver_inscripciones_estudiante' est.id_estudiante %}" class="btn btn-info btn-sm">Ver Cursos Inscritos</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{% url 'agregar_estudiante' %}" class="btn btn-success">Agregar Nuevo Estudiante</a>
+{% endblock %}

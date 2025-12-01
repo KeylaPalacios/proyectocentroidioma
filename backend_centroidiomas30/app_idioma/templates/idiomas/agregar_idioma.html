@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agregar Idioma</h2>
+<form method="POST">
+  {% csrf_token %}
+  <input type="text" name="nombre_idioma" placeholder="Nombre del Idioma" class="form-control mb-2">
+  <input type="text" name="familia_linguistica" placeholder="Familia Lingüística" class="form-control mb-2">
+  <input type="text" name="nivel_dificultad_promedio" placeholder="Nivel de Dificultad" class="form-control mb-2">
+  <input type="number" name="num_hablantes_estimado" placeholder="Número de Hablantes" class="form-control mb-2">
+  <div class="form-check mb-2">
+    <input class="form-check-input" type="checkbox" name="es_popular" id="es_popular">
+    <label class="form-check-label" for="es_popular">
+      ¿Es Popular?
+    </label>
+  </div>
+  <button type="submit" class="btn btn-success">Guardar</button>
+</form>
+{% endblock %}

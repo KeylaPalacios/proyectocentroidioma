@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Confirmar Borrado</h2>
+<p>¿Estás seguro de que quieres borrar al profesor "{{ profesor.nombre }} {{ profesor.apellido }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, borrar</button>
+    <a href="{% url 'ver_profesores' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Evaluaciones de Idiomas</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Inscripción (Estudiante - Curso)</th>
+                <th>Tipo de Evaluación</th>
+                <th>Nota</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for evaluacion in evaluaciones %}
+            <tr>
+                <td>{{ evaluacion.id_inscripcion.id_estudiante.nombre }} {{ evaluacion.id_inscripcion.id_estudiante.apellido }} - {{ evaluacion.id_inscripcion.id_curso.nombre_curso }}</td>
+                <td>{{ evaluacion.tipo_evaluacion }}</td>
+                <td>{{ evaluacion.nota_evaluacion }}</td>
+                <td>{{ evaluacion.fecha_evaluacion }}</td>
+                <td>
+                    <a href="{% url 'actualizar_evaluacion' evaluacion.id_evaluacion %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'borrar_evaluacion' evaluacion.id_evaluacion %}" class="btn btn-danger btn-sm">Borrar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{% url 'agregar_evaluacion' %}" class="btn btn-success">Agregar Nueva Evaluación</a>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-3">Actualizar Curso</h2>
+<form method="POST">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-success">Actualizar</button>
+  <a href="{% url 'ver_cursos' %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
